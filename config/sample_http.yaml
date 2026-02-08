@@ -1,0 +1,26 @@
+{
+  "domain": "domain_a",
+  "auth": {
+    "token_url": "https://<auth-host>/oauth/token",
+    "client_id": "<CLIENT_ID>",
+    "client_secret": "<CLIENT_SECRET>"
+  },
+  "api": { "base_url": "https://<api-host>" },
+  "table_source": { "type": "static", "tables": ["customers", "orders"] },
+  "endpoint_builder": {
+    "data_template": "/v1/tables/{table}/data",
+    "control_template": "/v1/tables/{table}/control"
+  },
+  "request_date": { "mode": "query", "name": "businessDate", "format": "%Y-%m-%d" },
+  "acquisition": {
+    "mode": "http_pull",
+    "accept": "application/json",
+    "paging": {
+      "mode": "cursor",
+      "page_size": 10000,
+      "cursor_param": "cursor",
+      "cursor_field": "nextCursor"
+    }
+  },
+  "storage": { "mode": "local", "output_dir": "./out", "format": "jsonl" }
+}

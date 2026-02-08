@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-di-framework"
+version = "0.1.0"
+description = "Config-driven ingestion framework (HTTP pull + file-trigger)."
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0",
+  "pydantic>=2.6.0",
+  "python-dateutil>=2.9.0.post0",
+]
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0.1"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

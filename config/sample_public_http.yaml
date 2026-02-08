@@ -1,0 +1,39 @@
+domain: "public_demo_jsonplaceholder"
+
+api:
+  base_url: "https://jsonplaceholder.typicode.com"
+
+table_source:
+  type: "static"
+  tables:
+    - "posts"
+    - "comments"
+
+endpoint_builder:
+  data_template: "/{table}"
+  control_template: null
+
+# JSONPlaceholder will ignore this query param; it's fine for demo runs.
+request_date:
+  mode: "query"
+  name: "businessDate"
+  format: "%Y-%m-%d"
+
+acquisition:
+  mode: "http_pull"
+  accept: "application/json"
+  timeout_seconds: 30
+  retries: 3
+  backoff_seconds: 1
+  paging:
+    mode: "none"
+
+validation:
+  enabled: false
+  require_control_file: false
+  require_business_date_match: false
+
+storage:
+  mode: "local"
+  output_dir: "/Users/raaj/PycharmProjects/api-di-framework/data"
+  format: "jsonl"

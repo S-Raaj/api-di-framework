@@ -1,0 +1,21 @@
+# api-di-framework
+
+Config-driven ingestion framework:
+- http_pull: download JSON/CSV from APIs (supports paging)
+- file_trigger: POST triggers provider SFTP/NDM delivery of gzip + control/ack file; framework waits for completion and stores both to HDFS
+
+## Install
+pip install -e .
+# Optional YAML support:
+pip install -e ".[yaml]"
+
+## Run
+api-di-framework --config configs/example_http_pull_static.json --business-date 2026-01-01
+
+## Domain customization
+Domains customize via config:
+- table_source: static list or info API
+- acquisition: http_pull or file_trigger
+- paging: page/cursor/nextLink
+- control parsing: key=value parser + mapping/transforms
+- validators: built-in set + optional custom plugins (future extension)

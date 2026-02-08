@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: api-di-framework
+Version: 0.1.0
+Summary: Config-driven ingestion framework (HTTP pull + file-trigger).
+Requires-Python: >=3.10
+Requires-Dist: requests>=2.31.0
+Requires-Dist: pydantic>=2.6.0
+Requires-Dist: python-dateutil>=2.9.0.post0
+Provides-Extra: yaml
+Requires-Dist: PyYAML>=6.0.1; extra == "yaml"

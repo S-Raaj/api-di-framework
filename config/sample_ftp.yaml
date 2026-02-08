@@ -1,0 +1,56 @@
+{
+  "domain": "domain_file_trigger",
+  "auth": {
+    "token_url": "https://<auth-host>/oauth/token",
+    "client_id": "<CLIENT_ID>",
+    "client_secret": "<CLIENT_SECRET>"
+  },
+  "api": { "base_url": "https://<api-host>" },
+  "table_source": { "type": "static", "tables": ["feed_a"] },
+  "endpoint_builder": {
+    "data_template": "unused_for_file_trigger_but_required",
+    "control_template": "unused"
+  },
+  "request_date": { "mode": "query", "name": "businessDate", "format": "%Y-%m-%d" },
+  "acquisition": {
+    "mode": "file_trigger",
+    "trigger_api": {
+      "url": "https://<api-host>/v1/feeds/trigger",
+      "headers": {
+        "X-Edge-Path": "/edge/<domain>/inbox"
+      },
+      "body_template": {
+        "feedName": "{table}",
+        "business_dt": "{business_date}",
+        "destinationPath": "/edge/<domain>/inbox",
+        "fileFormat": "gzip"
+      }
+    },
+    "delivery_check": {
+      "mode": "ack_file",
+      "edge_path": "/edge/<domain>/inbox",
+      "data_glob": "{table}_{business_date}*.gz",
+      "control_glob": "{table}_{business_date}*.ack",
+      "timeout_seconds": 1800,
+      "poll_interval_seconds": 10,
+      "stable_seconds": 30
+    },
+    "control": {
+      "parser": { "delimiter": "=", "lowercase_keys": true, "trim": true },
+      "mapping": {
+        "fields": {
+          "business_date": ["business_dt", "businessdate", "biz_dt"]
+        }
+      },
+      "transforms": {
+        "business_date": { "type": "date", "input_format": "%Y%m%d", "output_format": "%Y-%m-%d" }
+      }
+    }
+  },
+  "validation": {
+    "enabled": true,
+    "require_control_file": true,
+    "require_business_date_match": true
+  },
+  "storage": { "mode": "local", "output_dir": "./out", "format": "gzip" }
+}
